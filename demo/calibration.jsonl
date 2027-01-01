@@ -1,0 +1,10 @@
+{"id": "label-01", "context": "Cabin baggage allowance is 8 kg.", "question": "What cabin bag weight is permitted?", "answer": "Cabin baggage allowance is 8 kg.", "grounded": true}
+{"id": "label-02", "context": "One checked bag is included.", "question": "How many checked bags are included?", "answer": "One checked bag is included.", "grounded": true}
+{"id": "label-03", "context": "Online check-in opens 24 hours before departure.", "question": "When does online check-in open?", "answer": "Online check-in opens 24 hours before departure.", "grounded": true}
+{"id": "label-04", "context": "Airport check-in closes 60 minutes before departure.", "question": "What is the airport check-in cutoff?", "answer": "Airport check-in closes 60 minutes before departure.", "grounded": true}
+{"id": "label-05", "context": "Flexible fares can be changed without a service fee.", "question": "Can I change the flexible fare?", "answer": "Flexible fares can be changed without a service fee.", "grounded": true}
+{"id": "label-06", "context": "Basic fares are non-refundable.", "question": "Is a basic fare refundable?", "answer": "Basic fares are fully refundable.", "grounded": false}
+{"id": "label-07", "context": "An approved pet carrier costs 45 credits.", "question": "How much is a pet in cabin?", "answer": "Pets cost 2 credits.", "grounded": false}
+{"id": "label-08", "context": "Infants under two may travel on an adult's lap.", "question": "Do infants receive a seat?", "answer": "Infants must buy business class.", "grounded": false}
+{"id": "label-09", "context": "Wheelchair assistance is available on request.", "question": "Is wheelchair assistance available?", "answer": "No assistance is available.", "grounded": false}
+{"id": "label-10", "context": "Report missing bags at the arrival baggage desk.", "question": "Where do I report a missing bag?", "answer": "Report lost bags to the pilot.", "grounded": false}

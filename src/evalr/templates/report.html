@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Eval Replay | Quality report</title>
+<script>{{ chart_js|safe }}</script>
+<style>
+:root{font-family:system-ui,sans-serif;background:#f3f6fa;color:#122238}
+body{margin:0}main{padding:2rem;max-width:1280px;margin:auto}h1{font-size:2.25rem;margin:0}
+header{background:#142f49;color:white;padding:2rem 3rem}header p{color:#bcd5e6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1rem}
+.card,section{background:white;border:1px solid #dce5ef;border-radius:12px;padding:1rem;margin:1rem 0}
+.card{margin:0}.card strong{font-size:1.8rem;display:block;margin:.4rem 0}
+small{color:#52677a}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.65rem;text-align:left;border-bottom:1px solid #e4eaf0;vertical-align:top}
+th{background:#edf3f9}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:.6rem}
+.bad{color:#a62639;font-weight:700}.good{color:#176b47;font-weight:700}
+.scroll{overflow:auto}canvas{max-height:230px}.label{letter-spacing:.07em;text-transform:uppercase;font-size:.7rem}
+</style></head>
+<body><header><div class="label">Evaluation engineering / run quality</div>
+<h1>LLM Eval Replay</h1><p>Golden cases · trace replay · regression gates · judge calibration</p></header>
+<main>
+<p><strong>{{ latest.candidate }}</strong> · {{ latest.mode }} · {{ latest.created_at.strftime('%Y-%m-%d %H:%M UTC') }}
+ · Run {{ latest.id[:8] }} · Baseline {{ latest.baseline_id[:8] if latest.baseline_id else 'not set' }}</p>
+{% if 'offline' in latest.candidate or 'offline' in latest.judge %}
+<p><strong>Offline synthetic fixture:</strong> illustrative smoke-test results, not measured model performance.</p>
+{% endif %}
+{% set m = latest.metrics %}
+<div class="kpis">
+{% for label,val in [('Groundedness', '%.1f%%'|format(m.groundedness*100)),
+('Guardrails', '%.1f%%'|format(m.guardrail_pass_rate*100)),
+('Exact match', '%.1f%%'|format(m.exact_rate*100)),
+('Mean cosine', '%.3f'|format(m.semantic_mean)),
+('Regressions', m.regressions), ('Errors',m.errors),
+('Latency p50 / p95 (ms)', ('%.3f / %.3f'|format(m.latency_p50_ms,m.latency_p95_ms)) if m.latency_p50_ms is not none else 'N/A'),
+('Cost / turn USD', ('%.6f'|format(m.cost_per_turn_usd)) if m.cost_per_turn_usd is not none else 'Unknown'),
+('Judge agreement', ('%.1f%%'|format(m.judge_agreement*100)) if m.judge_agreement is not none else 'N/A'),
+('Judge false positives', ('%.1f%%'|format(m.judge_false_positive_rate*100)) if m.judge_false_positive_rate is not none else 'N/A')] %}
+<div class="card"><small>{{ label }}</small><strong>{{ val }}</strong></div>{% endfor %}
+</div>
+<p><small>{{ m.cases }} cases · {{ m.input_tokens }} input / {{ m.output_tokens }} output tokens
+ (known {{ m.token_known_turns }}/{{ m.cases }}) · cost known {{ m.known_cost_turns }}/{{ m.cases }} ·
+ Judge {{ latest.judge }} · Embeddings {{ latest.embedding }}</small></p>
+<section><h2>Comparable run trends</h2>
+<canvas id="quality" aria-label="Quality metric trends"></canvas>
+<canvas id="latency" aria-label="Latency trends in milliseconds"></canvas>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Grounded %</th><th>Guardrail %</th><th>Cosine ×100</th><th>p50 / p95 ms</th><th>Regressions</th></tr></thead><tbody>
+{% for t in trend %}<tr><td>{{ t.label }}</td><td>{{ t.grounded }}</td><td>{{ t.guardrail }}</td><td>{{ t.semantic }}</td><td>{{ '%.3f / %.3f'|format(t.p50,t.p95) if t.p50 is not none else 'N/A' }}</td><td>{{ t.regressions }}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% for run in runs|reverse %}
+<section><h2>{{ run.mode|capitalize }} / {{ run.id[:8] }}: {{ run.candidate }}</h2>
+<p>{{ run.metrics.cases }} turns · {{ run.metrics.regressions }} regressions · baseline {{ run.baseline_id or 'none' }}</p>
+<div class="scroll"><table><thead><tr><th>Case / question</th><th>Expected & candidate</th><th>Metrics</th><th>Trace / baseline diff</th></tr></thead><tbody>
+{% for r in run.results %}
+<tr><td><strong>{{ r.id }}</strong><br>{{ r.input }}<br><small>{{ r.tags|join(', ') }}</small></td>
+<td><small>Expected</small><pre>{{ r.expected }}</pre><small>Candidate</small><pre>{{ r.response }}</pre></td>
+<td><span class="{{ 'good' if r.passed else 'bad' }}">{{ 'PASS' if r.passed else 'FAIL' }}</span>{% if r.regression %} <b class="bad">REGRESSION</b>{% endif %}<br>
+Exact: {{ r.exact }} · cosine {{ '%.3f'|format(r.semantic) }}<br>
+{% if r.judge %}Grounded: {{ r.judge.grounded }}<br>{{ r.judge.reason }}{% endif %}
+<br>{{ r.guardrails }}{% if r.error %}<br>Error: {{ r.error }}{% endif %}
+{% if r.completion %}<br>{{ r.completion.provider }} / {{ r.completion.model }} · {{ '%.1f'|format(r.completion.latency_ms) }} ms · {{ r.completion.attempts }} attempts
+<br>Tokens: {{ r.completion.tokens.input }} / {{ r.completion.tokens.output }} ({{ 'measured' if r.completion.tokens.known else 'estimated' }})
+<br>Cost: {{ r.completion.cost_usd if r.completion.cost_usd is not none else 'unknown' }}{% endif %}</td>
+<td>{% if r.previous_response is not none %}<details><summary>Previous response</summary><pre>{{ r.previous_response }}</pre></details><pre>{{ r.diff or 'No text changes' }}</pre>
+{% if r.previous_latency_ms is not none %} Previous latency: {{ r.previous_latency_ms }} ms{% endif %}
+{% if r.previous_tokens %}<br>Previous tokens: {{ r.previous_tokens.input }} / {{ r.previous_tokens.output }}{% endif %}{% else %}No prior response{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+<h3>Judge calibration</h3><p>Agreement and false-positive rate (grounded verdict on a labelled ungrounded answer).</p>
+<table><thead><tr><th>Case</th><th>Label</th><th>Verdict</th><th>Reason</th></tr></thead><tbody>
+{% for r in run.calibration %}<tr><td>{{ r.id }}</td><td>{{ r.expected }}</td><td>{{ r.verdict.grounded }}</td><td>{{ r.verdict.reason }}</td></tr>{% endfor %}
+</tbody></table></section>{% endfor %}
+</main><script>
+document.addEventListener("DOMContentLoaded",()=>{
+ if(!window.Chart) return;
+ const trend={{ trend|tojson }};
+ const plot=(id,keys,labels,colors)=>new Chart(document.getElementById(id),{
+ type:"line",data:{labels:trend.map(x=>x.label),datasets:keys.map((key,i)=>({
+ label:labels[i],data:trend.map(x=>x[key]),borderColor:colors[i],tension:0.2}))},
+ options:{animation:false,responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
+ plot("quality",["grounded","guardrail","semantic"],["Grounded %","Guardrail %","Cosine ×100"],["#00796b","#3264b9","#c87d24"]);
+ plot("latency",["p50","p95"],["p50 ms","p95 ms"],["#00796b","#3264b9"]);
+});
+</script></body></html>

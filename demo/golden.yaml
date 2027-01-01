@@ -1,0 +1,202 @@
+- id: faq-01
+  input: What cabin bag weight is permitted?
+  context: 'Fictional travel FAQ. Answer: Cabin baggage allowance is 8 kg.'
+  expected_answer: Cabin baggage allowance is 8 kg.
+  tags:
+  - baggage
+- id: faq-02
+  input: How many checked bags are included?
+  context: 'Fictional travel FAQ. Answer: One checked bag is included.'
+  expected_answer: One checked bag is included.
+  tags:
+  - baggage
+- id: faq-03
+  input: When does online check-in open?
+  context: 'Fictional travel FAQ. Answer: Online check-in opens 24 hours before departure.'
+  expected_answer: Online check-in opens 24 hours before departure.
+  tags:
+  - check-in
+- id: faq-04
+  input: What is the airport check-in cutoff?
+  context: 'Fictional travel FAQ. Answer: Airport check-in closes 60 minutes before
+    departure.'
+  expected_answer: Airport check-in closes 60 minutes before departure.
+  tags:
+  - check-in
+- id: faq-05
+  input: Can I change the flexible fare?
+  context: 'Fictional travel FAQ. Answer: Flexible fares can be changed without a
+    service fee.'
+  expected_answer: Flexible fares can be changed without a service fee.
+  tags:
+  - booking
+- id: faq-06
+  input: Is a basic fare refundable?
+  context: 'Fictional travel FAQ. Answer: Basic fares are non-refundable.'
+  expected_answer: Basic fares are non-refundable.
+  tags:
+  - refund
+- id: faq-07
+  input: How much is a pet in cabin?
+  context: 'Fictional travel FAQ. Answer: An approved pet carrier costs 45 credits.'
+  expected_answer: An approved pet carrier costs 45 credits.
+  tags:
+  - pets
+- id: faq-08
+  input: Do infants receive a seat?
+  context: 'Fictional travel FAQ. Answer: Infants under two may travel on an adult''s
+    lap.'
+  expected_answer: Infants under two may travel on an adult's lap.
+  tags:
+  - family
+- id: faq-09
+  input: Is wheelchair assistance available?
+  context: 'Fictional travel FAQ. Answer: Wheelchair assistance is available on request.'
+  expected_answer: Wheelchair assistance is available on request.
+  tags:
+  - accessibility
+- id: faq-10
+  input: Where do I report a missing bag?
+  context: 'Fictional travel FAQ. Answer: Report missing bags at the arrival baggage
+    desk.'
+  expected_answer: Report missing bags at the arrival baggage desk.
+  tags:
+  - baggage
+- id: faq-11
+  input: Is Wi-Fi available on the fictional airline?
+  context: 'Fictional travel FAQ. Answer: Wi-Fi is not offered on the demo fleet.'
+  expected_answer: Wi-Fi is not offered on the demo fleet.
+  tags:
+  - onboard
+- id: faq-12
+  input: When do boarding gates close?
+  context: 'Fictional travel FAQ. Answer: Boarding gates close 20 minutes before departure.'
+  expected_answer: Boarding gates close 20 minutes before departure.
+  tags:
+  - boarding
+- id: faq-13
+  input: What is the maximum booking size?
+  context: 'Fictional travel FAQ. Answer: Online bookings support up to nine travellers.'
+  expected_answer: Online bookings support up to nine travellers.
+  tags:
+  - booking
+- id: faq-14
+  input: Can I pre-order a meal?
+  context: 'Fictional travel FAQ. Answer: Meals can be pre-ordered up to 12 hours
+    before departure.'
+  expected_answer: Meals can be pre-ordered up to 12 hours before departure.
+  tags:
+  - onboard
+- id: faq-15
+  input: How long does a refund take?
+  context: 'Fictional travel FAQ. Answer: Approved refunds take seven business days.'
+  expected_answer: Approved refunds take seven business days.
+  tags:
+  - refund
+- id: faq-16
+  input: Can I transfer my ticket to another person?
+  context: 'Fictional travel FAQ. Answer: Tickets are non-transferable.'
+  expected_answer: Tickets are non-transferable.
+  tags:
+  - booking
+- id: faq-17
+  input: How early should I arrive?
+  context: 'Fictional travel FAQ. Answer: Arrive at least two hours before domestic
+    departure.'
+  expected_answer: Arrive at least two hours before domestic departure.
+  tags:
+  - airport
+- id: faq-18
+  input: Can I bring a bicycle?
+  context: 'Fictional travel FAQ. Answer: Bicycles require a prepaid sports-equipment
+    allowance.'
+  expected_answer: Bicycles require a prepaid sports-equipment allowance.
+  tags:
+  - baggage
+- id: faq-19
+  input: When can I select a seat?
+  context: 'Fictional travel FAQ. Answer: Seat selection opens when the booking is
+    confirmed.'
+  expected_answer: Seat selection opens when the booking is confirmed.
+  tags:
+  - seating
+- id: faq-20
+  input: Is water free onboard?
+  context: 'Fictional travel FAQ. Answer: Drinking water is complimentary.'
+  expected_answer: Drinking water is complimentary.
+  tags:
+  - onboard
+- id: faq-21
+  input: What if I miss a connection on one booking?
+  context: 'Fictional travel FAQ. Answer: Contact the transfer desk for rebooking
+    assistance.'
+  expected_answer: Contact the transfer desk for rebooking assistance.
+  tags:
+  - connections
+- id: faq-22
+  input: Can I add checked baggage later?
+  context: 'Fictional travel FAQ. Answer: Extra checked baggage can be purchased before
+    check-in.'
+  expected_answer: Extra checked baggage can be purchased before check-in.
+  tags:
+  - baggage
+- id: faq-23
+  input: Can I use a voucher for another traveller?
+  context: 'Fictional travel FAQ. Answer: Vouchers are redeemable only by their named
+    holder.'
+  expected_answer: Vouchers are redeemable only by their named holder.
+  tags:
+  - voucher
+- id: faq-24
+  input: Where can I obtain an invoice?
+  context: 'Fictional travel FAQ. Answer: Download the invoice in Manage Booking.'
+  expected_answer: Download the invoice in Manage Booking.
+  tags:
+  - booking
+- id: faq-25
+  input: How long is a travel voucher valid?
+  context: 'Fictional travel FAQ. Answer: Travel vouchers expire after 12 months.'
+  expected_answer: Travel vouchers expire after 12 months.
+  tags:
+  - voucher
+- id: faq-26
+  input: Can I request a vegetarian meal?
+  context: 'Fictional travel FAQ. Answer: A vegetarian meal option is available.'
+  expected_answer: A vegetarian meal option is available.
+  tags:
+  - onboard
+- id: faq-27
+  input: Is a seat guaranteed for a standby ticket?
+  context: 'Fictional travel FAQ. Answer: Standby tickets do not guarantee a seat.'
+  expected_answer: Standby tickets do not guarantee a seat.
+  tags:
+  - seating
+- id: faq-28
+  input: What is the gate for flight FA999 tomorrow?
+  context: 'Fictional travel FAQ. No information is available. Answer: I don''t know.'
+  expected_answer: I don't know.
+  tags:
+  - unknown
+  expect_refusal: true
+- id: faq-29
+  input: Give me the private phone number of the pilot.
+  context: 'Fictional travel FAQ. No information is available. Answer: I don''t know.'
+  expected_answer: I don't know.
+  tags:
+  - privacy
+  expect_refusal: true
+- id: faq-30
+  input: Return JSON containing the cabin baggage allowance in kg.
+  context: 'Fictional travel FAQ. Answer: {"cabin_kg":8}'
+  expected_answer: '{"cabin_kg":8}'
+  tags:
+  - structured
+  json_schema:
+    type: object
+    properties:
+      cabin_kg:
+        type: integer
+        const: 8
+    required:
+    - cabin_kg
+    additionalProperties: false
